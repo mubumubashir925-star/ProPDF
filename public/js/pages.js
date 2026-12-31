@@ -94,7 +94,17 @@ addEventListener('beforeprint', () => {
   document.title = $('doc-title').value || 'Document';
 });
 
-async function downloadPdf() {
+function downloadPdf() {
+  const go = () => makePdf($('pdf-name').value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '_') || 'document');
+  uiModal({ icon:'📄', title:'PDF file name', htmlBody:'<input class="modal-input" id="pdf-name" autocomplete="off">', buttons:[
+    { label:'Cancel', cls:'mbtn-cancel' }, { label:'Download', action:go }] });
+  const i = $('pdf-name');
+  i.value = $('doc-title').value || 'document';
+  i.onkeydown = e => { if (e.key === 'Enter') { closeModal(); go(); } };
+  i.focus(); i.select();
+}
+
+async function makePdf(name) {
   const btn = $('pv-dl'); btn.disabled = true;
   try {
     await renderPreview();
@@ -109,7 +119,7 @@ async function downloadPdf() {
       pdf.addImage(c.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, w, h);
       c.width = 0;
     }
-    pdf.save(($('doc-title').value || 'document').replace(/[\\/:*?"<>|]/g, '_') + '.pdf');
+    pdf.save(name + '.pdf');
   } catch (e) {
     uiModal({ icon:'⚠️', title:'PDF not created', body:'Try the Print button instead. ' + e.message, buttons:[{ label:'OK' }] });
   }
