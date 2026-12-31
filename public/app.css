@@ -220,3 +220,4 @@ body{position:fixed;left:0;right:0;top:0}
 #editor{position:relative}
 #editor:has(>p:only-child>br:only-child)::before{content:"Start writing your document here…";position:absolute;opacity:.4;pointer-events:none}
 select[hidden]{display:none!important}
+#modal-overlay{z-index:900}

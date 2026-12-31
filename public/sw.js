@@ -9,7 +9,7 @@
  * 3. The browser will detect the new SW, install it, and notify the user.
  */
 
-const CACHE_VERSION = 'v2.0.1'; // ← bump this on every new deployment
+const CACHE_VERSION = 'v2.0.2'; // ← bump this on every new deployment
 const CACHE_NAME = `propdf-cache-${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
